@@ -3663,29 +3663,54 @@ for(i in 1:70){
 data.frame(pdfp,cdfp,hazp)
 ```
 
-##### Code Block #4
+### Lesson 11 - Thursday 12/3/26
 
-* The exponential model can be viewed as a special case of the Weibull model with a shape parameter k set equal to 1.
-* We can relax that constraint and allow k to be estimated.
+* Today, we continue the topic of measuring criminal recidivism using survival time approaches; we will also begin discussing event count models.
+* We will use the NC FY1978 prison release cohort from Schmidt and Witte (1988); same dataset as last time.
+
+##### Code Block #1 - read in the dataset
 
 ```R
-library(maxLik)
+load("df.rdata")
+attach(df)
 
-loglike <- function(parms) {
-  theta <- parms[1]
-  k <- parms[2]
-  pdf <- (k*theta^k)*(t^(k-1))*exp(-(theta*t)^k)
-  cdf <- 1-exp(-(theta*t)^k)
-  sdf <- 1-cdf
-  r*log(pdf)+(1-r)*log(sdf)
-  }
+# descriptive results
 
-weibull=maxLik(loglike,start=c(0.0088,1))
-summary(weibull)
+mean(r,na.rm=T)
+table(t,r,exclude=NULL)
 
-parvec <- weibull[2]$estimate
-theta <- parvec[1]
-k <- parvec[2]
+# plot the number of failures and cumulative number of 
+# failures over the course of the follow-up period.
+
+par(mfrow=c(1,2))
+plot(table(t),type="l",lty=1,lwd=3,xaxt="n",
+  main="1978 Analysis (3,512 Failures out of N = 9,327)",
+  xlab="# of Months Since Release From Prison",
+  ylab="# of Offenders Returned to Prison")
+axis(side=1,at=seq(from=0,to=75,by=10))
+
+plot(cumsum(table(t)),type="l",lty=1,lwd=3,xaxt="n",
+  main="1978 Analysis (3,512 Failures out of N = 9,327)",
+  xlab="# of Months Since Release From Prison",
+  ylab="Cumulative # of Offenders Returned to Prison")
+axis(side=1,at=seq(from=0,to=75,by=10))
+
+# life table (finish in excel)
+
+t[is.na(t)] <- 70
+table(t,r,exclude=NULL)
+```
+
+##### Code Block #2 - estimate intercept-only exponential model 
+
+```R
+library(survival)
+
+esm <- survreg(Surv(t,r)~1,dist="exponential")
+parm <- coef(esm)
+
+theta <- exp(-parm)
+theta
 
 pdfp <- vector()
 cdfp <- vector()
@@ -3694,12 +3719,64 @@ cdfu <- vector()
 cdfl <- vector()
 
 for(i in 1:70){
-  cdfl[i]=1-exp(-(theta*(i-0.5))^k)
-  cdfu[i]=1-exp(-(theta*(i+0.5))^k)
-  pdfp[i]=cdfu[i]-cdfl[i]
-  cdfp[i]=cdfu[i]
-  hazp[i]=(cdfu[i]-cdfl[i])/(1-cdfl[i])
+  cdfl[i] <- 1-exp(-theta*(i-0.5))
+  cdfu[i] <- 1-exp(-theta*(i+0.5))
+  pdfp[i] <- cdfu[i]-cdfl[i]
+  cdfp[i] <- 1-exp(-theta*(i))
+  hazp[i] <- (cdfu[i]-cdfl[i])/(1-cdfl[i])
   }
 
 data.frame(pdfp,cdfp,hazp)
 ```
+
+##### Code Block #3 - estimate exponential survival model with a covariate for biological-sex-at-birth (male/female)
+
+```R
+esmc <- survreg(Surv(t,r)~1+male,dist="exponential")
+parm.female <- coef(esmc)[1]
+parm.male <- coef(esmc)[1]+coef(esmc)[2]
+
+theta.female <- exp(-parm.female)
+theta.female
+
+theta.male <- exp(-parm.male)
+theta.male
+
+# estimated survival time curve for females
+
+pdfp <- vector()
+cdfp <- vector()
+hazp <- vector()
+cdfu <- vector()
+cdfl <- vector()
+
+for(i in 1:70){
+  cdfl[i] <- 1-exp(-theta.female*(i-0.5))
+  cdfu[i] <- 1-exp(-theta.female*(i+0.5))
+  pdfp[i] <- cdfu[i]-cdfl[i]
+  cdfp[i] <- 1-exp(-theta.female*(i))
+  hazp[i] <- (cdfu[i]-cdfl[i])/(1-cdfl[i])
+  }
+
+data.frame(pdfp,cdfp,hazp)
+
+# estimated survival time curve for males
+
+pdfp <- vector()
+cdfp <- vector()
+hazp <- vector()
+cdfu <- vector()
+cdfl <- vector()
+
+for(i in 1:70){
+  cdfl[i] <- 1-exp(-theta.male*(i-0.5))
+  cdfu[i] <- 1-exp(-theta.male*(i+0.5))
+  pdfp[i] <- cdfu[i]-cdfl[i]
+  cdfp[i] <- 1-exp(-theta.male*(i))
+  hazp[i] <- (cdfu[i]-cdfl[i])/(1-cdfl[i])
+  }
+
+data.frame(pdfp,cdfp,hazp)
+```
+
+* 
