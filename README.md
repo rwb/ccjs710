@@ -3709,6 +3709,9 @@ table(t,r,exclude=NULL)
 library(survival)
 
 esm <- survreg(Surv(t,r)~1,dist="exponential")
+summary(esm)
+logLik(esm)
+
 parm <- coef(esm)
 
 theta <- exp(-parm)
@@ -3735,6 +3738,9 @@ data.frame(pdfp,cdfp,hazp)
 
 ```R
 esmc <- survreg(Surv(t,r)~1+male,dist="exponential")
+summary(esmc)
+logLik(esmc)
+
 parm.female <- coef(esmc)[1]
 parm.male <- coef(esmc)[1]+coef(esmc)[2]
 
@@ -3781,4 +3787,89 @@ for(i in 1:70){
 data.frame(pdfp,cdfp,hazp)
 ```
 
-* 
+##### Code Block #4 - urban/rural comparison using the NCS data from Stasny (1991)
+
+```R
+# data from Stasny 1991:297; Table 1
+
+urban <- c(rep(0,555+364+557+262+297+40),
+           rep(1,156+95+162+72+92+15),
+           rep(9,104+73+101+36+79+9))
+rural <- c(rep(0,36+105+274+413),
+           rep(1,11+10+35+79),
+           rep(9,7+20+32+64))
+
+length(urban)+length(rural)
+
+t.urban <- table(urban)
+t.urban
+
+u0 <- t.urban[1]
+u1 <- t.urban[2]
+u9 <- t.urban[3]
+
+t.rural <- table(rural)
+t.rural
+
+r0 <- t.rural[1]
+r1 <- t.rural[2]
+r9 <- t.rural[3]
+
+# missing-at-random analysis
+
+pu.mar <- u1/(u0+u1)
+pu.mar
+
+pr.mar <- r1/(r0+r1)
+pr.mar
+
+delta.mar <- pu.mar-pr.mar
+delta.mar
+
+# missing-at-random analysis w/sampling error
+
+set.seed(383)
+
+pu.dist <- rbeta(n=1e6,shape1=1/2+u1,shape2=1/2+u0)
+quantile(pu.dist,c(0.025,0.975))
+
+pr.dist <- rbeta(n=1e6,shape1=1/2+r1,shape2=1/2+r0)
+quantile(pr.dist,c(0.025,0.975))
+
+delta.dist <- pu.dist-pr.dist
+quantile(delta.dist,c(0.025,0.975))
+
+# bounds on p(victimization|urban)
+
+pu.lb <- u1/(u0+u1+u9)
+pu.lb
+pu.ub <- (u1+u9)/(u0+u1+u9)
+pu.ub
+
+# bounds on p(victimization|rural)
+
+pr.lb <- r1/(r0+r1+r9)
+pr.lb
+pr.ub <- (r1+r9)/(r0+r1+r9)
+pr.ub
+
+# bounds on delta
+
+delta.lb <- pu.lb-pr.ub
+delta.lb
+delta.ub <- pu.ub-pr.lb
+delta.ub
+
+# sampling error
+
+pu.lb.dist <- rbeta(n=1e6,shape1=1/2+u1,shape2=1/2+u0+u9)
+pu.ub.dist <- rbeta(n=1e6,shape1=1/2+u1+u9,shape2=1/2+u0)
+pr.lb.dist <- rbeta(n=1e6,shape1=1/2+r1,shape2=1/2+r0+r9)
+pr.ub.dist <- rbeta(n=1e6,shape1=1/2+r1+r9,shape2=1/2+r0)
+
+delta.lb.dist <- pu.lb.dist-pr.ub.dist
+delta.ub.dist <- pu.ub.dist-pr.lb.dist
+
+quantile(delta.lb.dist,c(0.0125,0.9875))
+quantile(delta.ub.dist,c(0.0125,0.9875))
+```
