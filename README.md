@@ -3873,3 +3873,99 @@ delta.ub.dist <- pu.ub.dist-pr.lb.dist
 quantile(delta.lb.dist,c(0.0125,0.9875))
 quantile(delta.ub.dist,c(0.0125,0.9875))
 ```
+
+##### Code Block #5: introduction to event count outcomes
+
+```R
+set.seed(433)
+
+x <- c(rep(0,700),rep(1,300))
+y <- rpois(n=1000,lambda=0.9+1/7*x)
+table(y,x)
+
+M <- glm(y~1+x,family="poisson")
+summary(M)
+
+B <- coef(M)
+V <- vcov(M)
+B
+V
+
+library(MASS)
+
+sb <- mvrnorm(n=1e5,mu=B,Sigma=V)
+
+# estimated outcome rate for x=0
+
+loglambda.x0 <- as.numeric(B[1]+B[2]*0)
+lambda.x0 <- exp(loglambda.x0)
+lambda.x0
+sim.lambda.x0 <- exp(sb[,1]+sb[,2]*0)
+
+# estimated outcome rate for x=1
+
+loglambda.x1 <- as.numeric(B[1]+B[2]*1)
+lambda.x1 <- exp(loglambda.x1)
+lambda.x1
+sim.lambda.x1 <- exp(sb[,1]+sb[,2]*1)
+
+# point estimate of lambda|x=1 - lambda|x=0
+
+lambda.x1-lambda.x0
+quantile(sim.lambda.x1-sim.lambda.x0,c(0.025,0.975))
+par(mfrow=c(1,2))
+boxplot(sim.lambda.x0,sim.lambda.x1)
+hist(sim.lambda.x1-sim.lambda.x0,prob=T)
+lines(density(sim.lambda.x1-sim.lambda.x0),lty=1,lwd=3,col="darkred")
+abline(v=lambda.x1-lambda.x0,lty=2,lwd=3,col="darkblue")
+abline(v=quantile(sim.lambda.x1-sim.lambda.x0,0.025),lty=3,lwd=3,col="orange")
+abline(v=quantile(sim.lambda.x1-sim.lambda.x0,0.975),lty=3,lwd=3,col="orange")
+
+# p(y|x=0) based on the statistical model, M
+
+pyx0 <- vector()
+pyx0[1] <- (exp(-lambda.x0)*lambda.x0^0)/factorial(0)
+pyx0[2] <- (exp(-lambda.x0)*lambda.x0^1)/factorial(1)
+pyx0[3] <- (exp(-lambda.x0)*lambda.x0^2)/factorial(2)
+pyx0[4] <- (exp(-lambda.x0)*lambda.x0^3)/factorial(3)
+pyx0[5] <- (exp(-lambda.x0)*lambda.x0^4)/factorial(4)
+pyx0[6] <- (exp(-lambda.x0)*lambda.x0^5)/factorial(5)
+pyx0[7] <- 1-sum(pyx0[1:6])
+sum(pyx0)
+pyx0
+table(y[x==0])/700
+
+# p(y|x=1) based on the statistical model, M
+
+pyx1 <- vector()
+pyx1[1] <- (exp(-lambda.x1)*lambda.x1^0)/factorial(0)
+pyx1[2] <- (exp(-lambda.x1)*lambda.x1^1)/factorial(1)
+pyx1[3] <- (exp(-lambda.x1)*lambda.x1^2)/factorial(2)
+pyx1[4] <- (exp(-lambda.x1)*lambda.x1^3)/factorial(3)
+pyx1[5] <- (exp(-lambda.x1)*lambda.x1^4)/factorial(4)
+pyx1[6] <- (exp(-lambda.x1)*lambda.x1^5)/factorial(5)
+pyx1[7] <- 1-sum(pyx1[1:6])
+sum(pyx1)
+pyx1
+table(y[x==1])/300
+
+# simulation study to check coverage
+
+trap <- vector()
+
+for(i in 1:1e4){
+  ys <- rpois(n=1000,lambda=0.9+1/7*x)
+  Ms <- glm(ys~1+x,family="poisson")
+  Bs <- coef(Ms)
+  Vs <- vcov(Ms)
+  sbs <- mvrnorm(n=1e4,mu=Bs,Sigma=Vs)
+  lam.x0s <- exp(sbs[,1])
+  lam.x1s <- exp(sbs[,1]+sbs[,2])
+  diffs <- lam.x1s-lam.x0s
+  lcls <- quantile(diffs,0.025)
+  ucls <- quantile(diffs,0.975)
+  trap[i] <- ifelse(lcls<=1/7 & ucls>=1/7,1,0)
+  }
+
+table(trap)
+```
