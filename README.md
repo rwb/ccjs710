@@ -3986,24 +3986,4 @@ pyx1[7] <- 1-sum(pyx1[1:6])
 sum(pyx1)
 pyx1
 table(y[x==1])/300
-
-# simulation study to check coverage
-
-trap <- vector()
-
-for(i in 1:1e4){
-  ys <- rpois(n=1000,lambda=0.9+1/7*x)
-  Ms <- glm(ys~1+x,family="poisson")
-  Bs <- coef(Ms)
-  Vs <- vcov(Ms)
-  sbs <- mvrnorm(n=1e4,mu=Bs,Sigma=Vs)
-  lam.x0s <- exp(sbs[,1])
-  lam.x1s <- exp(sbs[,1]+sbs[,2])
-  diffs <- lam.x1s-lam.x0s
-  lcls <- quantile(diffs,0.025)
-  ucls <- quantile(diffs,0.975)
-  trap[i] <- ifelse(lcls<=1/7 & ucls>=1/7,1,0)
-  }
-
-table(trap)
 ```
