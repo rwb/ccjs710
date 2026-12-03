@@ -3883,8 +3883,22 @@ x <- c(rep(0,700),rep(1,300))
 y <- rpois(n=1000,lambda=0.9+1/7*x)
 table(y,x)
 
+# mean and variance when x=0
+
+mean(y[x==0])
+var(y[x==0])
+
+# mean and variance when x=1
+
+mean(y[x==1])
+var(y[x==1])
+
+# Poisson regression model
+
 M <- glm(y~1+x,family="poisson")
 summary(M)
+
+# post-processing
 
 B <- coef(M)
 V <- vcov(M)
