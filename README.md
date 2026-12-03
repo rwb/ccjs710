@@ -3665,8 +3665,10 @@ data.frame(pdfp,cdfp,hazp)
 
 ### Lesson 11 - Thursday 12/3/26
 
+* Reminder: final exam will be from 4-7pm on Thursday 12/17.
 * Today, we continue the topic of measuring criminal recidivism using survival time approaches; we will also begin discussing event count models.
 * We will use the NC FY1978 prison release cohort from Schmidt and Witte (1988); same dataset as last time.
+* You can continue to practice using the FY1980 dataset I sent over the break.
 
 ##### Code Block #1 - read in the dataset
 
