@@ -3732,6 +3732,29 @@ for(i in 1:70){
   }
 
 data.frame(pdfp,cdfp,hazp)
+
+
+t <- 1:70
+nf <- c(11,51,72,84,101,104,106,123,127,116,118,
+  100,96,105,90,98,96,63,95,89,53,63,58,70,64,65,
+  64,47,51,52,41,32,37,44,37,50,40,35,30,36,27,
+  37,28,32,27,28,33,18,23,28,27,15,24,27,21,25,
+  21,28,17,21,25,19,16,20,21,21,19,23,13,14)
+cnf <- cumsum(nf)
+nrisk <- vector()
+nrisk[1] <- 9327
+nrisk[2:70] <- 9327-cnf[1:69]
+pdf <- nf/9327
+cdf <- cnf/9327
+haz <- nf/nrisk
+
+data.frame(t,nf,cnf,nrisk,pdf,cdf,haz,pdfp,cdfp,hazp)
+
+plot(x=t,y=pdf,type="l",lty=1,lwd=2,col="darkred")
+lines(x=t,y=pdfp,type="l",lty=1,lwd=2,col="purple")
+
+plot(x=t,y=cdf,type="l",lty=1,lwd=2,col="darkred")
+lines(x=t,y=cdfp,type="l",lty=1,lwd=2,col="purple")
 ```
 
 ##### Code Block #3 - estimate exponential survival model with a covariate for biological-sex-at-birth (male/female)
@@ -3786,27 +3809,6 @@ for(i in 1:70){
 
 data.frame(pdfp,cdfp,hazp)
 
-t <- 1:70
-nf <- c(11,51,72,84,101,104,106,123,127,116,118,
-  100,96,105,90,98,96,63,95,89,53,63,58,70,64,65,
-  64,47,51,52,41,32,37,44,37,50,40,35,30,36,27,
-  37,28,32,27,28,33,18,23,28,27,15,24,27,21,25,
-  21,28,17,21,25,19,16,20,21,21,19,23,13,14)
-cnf <- cumsum(nf)
-nrisk <- vector()
-nrisk[1] <- 9327
-nrisk[2:70] <- 9327-cnf[1:69]
-pdf <- nf/9327
-cdf <- cnf/9327
-haz <- nf/nrisk
-
-data.frame(t,nf,cnf,nrisk,pdf,cdf,haz,pdfp,cdfp,hazp)
-
-plot(x=t,y=pdf,type="l",lty=1,lwd=2,col="darkred")
-lines(x=t,y=pdfp,type="l",lty=1,lwd=2,col="purple")
-
-plot(x=t,y=cdf,type="l",lty=1,lwd=2,col="darkred")
-lines(x=t,y=cdfp,type="l",lty=1,lwd=2,col="purple")
 ```
 
 ##### Code Block #4 - urban/rural comparison using the NCS data from Stasny (1991)
