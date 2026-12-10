@@ -4192,3 +4192,49 @@ eynb5.dist <- exp(sbnb[,1]+sbnb[,2]*5+log(pop.med))
 delta.dist <- eynb5.dist-eynb1.dist
 quantile(delta.dist,c(0.025,0.975))
 ```
+
+### Practice Problems for Final Exam
+
+1. Here is the Minneapolis data set. Based on this dataset you should carry out the tasks listed below.
+
+```R
+id <- 1:313
+
+ta <- c(rep(1,63),rep(1,1),rep(1,28),rep(2,18),rep(2,45),
+        rep(2,4),rep(2,39),rep(2,2),rep(3,22),rep(3,2),
+        rep(3,40),rep(3,4),rep(3,3),rep(3,42))
+ 
+td <- c(rep(1,63),rep(3,1),rep(1,28),rep(1,18),rep(2,45),
+        rep(3,4),rep(2,39),rep(3,2),rep(1,22),rep(2,2),
+        rep(3,40),rep(1,4),rep(2,3),rep(3,42))
+ 
+aggcirc <- c(rep(1,63),rep(1,1),rep(0,28),rep(1,18),rep(1,45),
+             rep(1,4),rep(0,39),rep(0,2),rep(1,22),rep(1,2),
+             rep(1,40),rep(0,4),rep(0,3),rep(0,42))
+ 
+y <- c(rep(1,7),rep(0,56),rep(0,1),rep(1,3),rep(0,25),rep(1,3),
+       rep(0,15),rep(1,7),rep(0,38),rep(1,2),rep(0,2),rep(1,8),
+       rep(0,31),rep(1,1),rep(0,1),rep(1,4),rep(0,18),rep(1,1),
+       rep(0,1),rep(1,9),rep(0,31),rep(1,1),rep(0,3),rep(0,3),
+       rep(1,11),rep(0,31))
+ 
+df <- data.frame(id,ta,td,aggcirc,y)
+head(df)
+tail(df)
+table(df$y,df$td,df$aggcirc,exclude=NULL)
+```
+
+```R
+a. estimate a logistic regression model with main effects for treatment-as-delivered and aggravating circumstances
+b. based on the statistical model, calculate and interpret the point estimate for p(y=1|td=1,aggcirc=0)
+c. using the contingency table, calculate and interpret the point estimate for p(y=1|td=1,aggcirc=0)
+d. using the statistical model, calculate and interpret the point estimate for the ratio of p(y=1|td=2,aggcirc=0)/p(y=1|td=1,aggcirc=0)
+e. extending your part d analysis, estimate the 95% confidence interval for the ratio; do you reject Ho that the ratio is 1.0?
+f. estimate a logistic regression model where you allow the two independent variables to interact with each other
+g. conduct a likelihood ratio test (use a 95% confidence level) of the Ho that the interaction model does not improve on the main-effects model
+h. based on the interaction model, calculate the point estimate for the same ratio as above
+i. based on the interaction model, calculate the 95% confidence interval for the ratio you estimated in part h
+```
+
+
+2. 
