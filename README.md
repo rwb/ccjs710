@@ -4020,4 +4020,72 @@ table(trap)
 * We also noted that Poisson probability distributions are not particularly realistic for crime data.
 * The problem is that the variance of the outcome (conditional on covariates) is typically greater than the mean -- this phenomenon is called *overdispersion*.
 * Here is a [paper](https://www.jstor.org/stable/pdf/41954202.pdf) that discusses the key issues with event count models.
-* This [paper by Michael Maltz](https://link.springer.com/content/pdf/10.1007/BF02354470.pdf) does a good job of unifying survival and event county modeling approaches.
+* This [paper by Michael Maltz](https://link.springer.com/content/pdf/10.1007/BF02354470.pdf) does a good job of unifying survival and event count modeling approaches.
+
+##### Code Block #1
+
+```R
+d <- read.csv(file="ih.csv",header=T,sep=",")
+head(d)
+
+state <- d$state
+y <- d$h19
+p <- d$p19
+lp <- log(p)
+i <- d$i18/d$p18*100
+
+y
+p
+i
+```
+
+##### Code Block #2
+
+```R
+Mp0 <- glm(y~1+offset(lp),family=poisson(link="log"))
+summary(Mp0)
+logLik(Mp0)
+
+Mpi <- glm(y~1+i+offset(lp),family=poisson(link="log"))
+summary(Mpi)
+logLik(Mpi)
+
+ts1 <- 2*abs(logLik(Mpi)-logLik(Mp0))
+cv1 <- qchisq(p=0.95,df=1)
+ts1
+cv1
+```
+
+##### Code Block #3
+
+```R
+Mp0 <- glm(y~1+offset(lp),family=poisson(link="log"))
+summary(Mp0)
+logLik(Mp0)
+ts2 <- sum(residuals(Mp0,type="pearson")^2)
+ts2
+dfr <- df.residual(Mp0)
+dfr
+cv2 <- qchisq(p=0.95,df=dfr)
+cv2
+odr <- pcsq/dfr
+odr
+
+library(MASS)
+Mnb0 <- glm.nb(y~1+offset(lp))
+summary(Mnb0)
+logLik(Mnb0)
+
+ts3 <- 2*abs(logLik(Mnb0)-logLik(Mp0))
+df3 <- 2-1
+cv3 <- qchisq(p=0.95,df=df3)
+ts3
+df3
+cv3
+
+bicMp0 <- logLik(Mp0)-1/2*log(50)
+bicMp0
+bicMnb0 <- logLik(Mnb0)-2/2*log(50)
+bicMnb0
+```
+
