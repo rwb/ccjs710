@@ -4237,4 +4237,22 @@ i. based on the interaction model, calculate the 95% confidence interval for the
 ```
 
 
-2. 
+2. Suppose we study the administrative records of a group of a random sample of 187 people released from the state prison in state A 5 years ago. Our goal in reviewing the administrative records is to determine what fraction of the released people were rearrested for a new crime within a 5-year time frame. Based on our review of the administrative records, we find that 122 people were definitely rearrested; we also find that 35 people were definitely not rearrested. A complication is that the records were incomplete for the remaining 30 people so we are not able to determine whether they were rearrested.
+
+```R
+a. You are asked to use partial identification tools to develop an interval estimate of the fraction of people who were rearrested
+b. After you obtain your estimate, you should estimate a 95% Bonferroni-corrected confidence interval around the bounds of your partial identification interval
+c. Write up a summary of your analysis and describe your results
+d. Calculate a conventional missing-at-random point estimate of the recidivism rate
+e. Calculate a 95% confidence interval around the missing-at-random estimate
+
+Now: We look at similar data in a neighboring state (state b( where we studied 230 people (130 "yes's", 80 "no's", and 20 "don't know's".
+
+f. calculate the point estimate and 95% confidence interval for the missing-at-random estimate of the recidivism rate in the neighboring state.
+g. calculate the bounds on the recidivism rate in the neighboring state.
+h. let delta be the difference between the 2 recidivism rates in the respective states; estimate the missing-at-random delta and its 95% confidence interval.
+i. estimate the bounds on delta taking the uncertainty of the missing information into account.
+j. estimate the Bonferroni-corrected 95% joint confidence interval on the bounds.
+```
+
+3. 
