@@ -4013,7 +4013,7 @@ table(trap)
 ```
 
 
-### Lesson 11 - Thursday 12/3/26
+### Lesson 12 - Thursday 12/10/26
 
 * Reminder: final exam will be from 4-7pm on Thursday 12/17.
 * Last week, we began our discussion of unbounded event count models -- specifically, the Poisson regression model.
