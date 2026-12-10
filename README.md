@@ -4045,24 +4045,26 @@ i
 Mp0 <- glm(y~1+offset(lp),family=poisson(link="log"))
 summary(Mp0)
 logLik(Mp0)
-ts2 <- sum(residuals(Mp0,type="pearson")^2)
-ts2
+ts <- sum(residuals(Mp0,type="pearson")^2)
+attributes(ts) <- NULL
+ts
 dfr <- df.residual(Mp0)
 dfr
-cv2 <- qchisq(p=0.95,df=dfr)
-cv2
+cv <- qchisq(p=0.95,df=dfr)
+cv
 
 library(MASS)
 Mnb0 <- glm.nb(y~1+offset(lp))
 summary(Mnb0)
 logLik(Mnb0)
 
-ts3 <- 2*abs(logLik(Mnb0)-logLik(Mp0))
-df3 <- 2-1
-cv3 <- qchisq(p=0.95,df=df3)
-ts3
-df3
-cv3
+ts <- 2*abs(logLik(Mnb0)-logLik(Mp0))
+df <- 2-1
+cv <- qchisq(p=0.95,df=df3)
+attributes(ts) <- NULL
+ts
+df
+cv
 
 bicMp0 <- logLik(Mp0)-1/2*log(50)
 bicMp0
@@ -4083,19 +4085,17 @@ Mpi <- glm(y~1+i+offset(lp),family=poisson(link="log"))
 summary(Mpi)
 logLik(Mpi)
 
-ts1 <- 2*abs(logLik(Mpi)-logLik(Mp0))
-cv1 <- qchisq(p=0.95,df=1)
-attributes(ts1) <- NULL
-ts1
-cv1
+ts <- 2*abs(logLik(Mpi)-logLik(Mp0))
+cv <- qchisq(p=0.95,df=1)
+attributes(ts) <- NULL
+ts
+cv
 
 # corrected model
 
 Mpic <- glm(y~1+i+offset(lp),family=quasipoisson(link="log"))
 summary(Mpic)
 logLik(Mpic)
-
-library(MASS)
 
 Mnb0 <- glm.nb(y~1+offset(lp))
 summary(Mnb0)
@@ -4105,10 +4105,11 @@ Mnbi <- glm.nb(y~1+i+offset(lp))
 summary(Mnbi)
 logLik(Mnbi)
 
-ts2 <- 2*abs(logLik(Mnbi)-logLik(Mnb0))
-cv2 <- qchisq(p=0.95,df=1)
-ts2
-cv2
+ts <- 2*abs(logLik(Mnbi)-logLik(Mnb0))
+cv <- qchisq(p=0.95,df=1)
+attributes(ts) <- NULL
+ts
+cv
 ```
 
 ##### Code Block #4
