@@ -4032,7 +4032,7 @@ state <- d$state
 y <- d$h19
 p <- d$p19
 lp <- log(p)
-i <- d$i18/d$p18*100
+i <- (d$i18/d$p18)*100
 
 y
 p
@@ -4040,23 +4040,6 @@ i
 ```
 
 ##### Code Block #2
-
-```R
-Mp0 <- glm(y~1+offset(lp),family=poisson(link="log"))
-summary(Mp0)
-logLik(Mp0)
-
-Mpi <- glm(y~1+i+offset(lp),family=poisson(link="log"))
-summary(Mpi)
-logLik(Mpi)
-
-ts1 <- 2*abs(logLik(Mpi)-logLik(Mp0))
-cv1 <- qchisq(p=0.95,df=1)
-ts1
-cv1
-```
-
-##### Code Block #3
 
 ```R
 Mp0 <- glm(y~1+offset(lp),family=poisson(link="log"))
@@ -4089,3 +4072,125 @@ bicMnb0 <- logLik(Mnb0)-2/2*log(50)
 bicMnb0
 ```
 
+##### Code Block #3
+
+```R
+Mp0 <- glm(y~1+offset(lp),family=poisson(link="log"))
+summary(Mp0)
+logLik(Mp0)
+
+# uncorrected model
+
+Mpi <- glm(y~1+i+offset(lp),family=poisson(link="log"))
+summary(Mpi)
+logLik(Mpi)
+
+ts1 <- 2*abs(logLik(Mpi)-logLik(Mp0))
+cv1 <- qchisq(p=0.95,df=1)
+ts1
+cv1
+
+# corrected model
+
+Mpic <- glm(y~1+i+offset(lp),family=quasipoisson(link="log"))
+summary(Mpic)
+logLik(Mpic)
+
+library(MASS)
+
+Mnb0 <- glm.nb(y~1+offset(lp))
+summary(Mnb0)
+logLik(Mnb0)
+
+Mnbi <- glm.nb(y~1+i+offset(lp))
+summary(Mnbi)
+logLik(Mnbi)
+
+ts2 <- 2*abs(logLik(Mnbi)-logLik(Mnb0))
+cv2 <- qchisq(p=0.95,df=1)
+ts2
+cv2
+```
+
+##### Code Block #4
+
+```R
+par(mfrow=c(1,2))
+hist(i)
+hist(p)
+
+min(i)
+max(i)
+mean(i)
+median(i)
+
+min(p)
+max(p)
+mean(p)
+median(p)
+pop.med <- 4558234
+pop.med
+```
+
+##### Code Block #5
+
+```R
+library(MASS)
+
+pa <- coef(Mpi)[1]
+pb <- coef(Mpi)[2]
+vp1 <- vcov(Mpi)
+vp2 <- vcov(Mpic)
+
+nba <- coef(Mnbi)[1]
+nbb <- coef(Mnbi)[2]
+vnb <- vcov(Mnbi)
+
+# uncorrected Poisson model
+
+eyp1 <- exp(pa+pb*1+log(pop.med))
+attributes(eyp1) <- NULL
+eyp1
+
+eyp5 <- exp(pa+pb*5+log(pop.med))
+attributes(eyp5) <- NULL
+eyp5
+
+point.estimate <- eyp5-eyp1
+attributes(point.estimate) <- NULL
+point.estimate
+
+sbp <- mvrnorm(n=1e6,mu=coef(Mpi),Sigma=vp1)
+eyp1.dist <- exp(sbp[,1]+sbp[,2]*1+log(pop.med))
+eyp5.dist <- exp(sbp[,1]+sbp[,2]*5+log(pop.med))
+delta.dist <- eyp5.dist-eyp1.dist
+quantile(delta.dist,c(0.025,0.975))
+
+# corrected Poisson model
+
+sbp <- mvrnorm(n=1e6,mu=coef(Mpic),Sigma=vp2)
+eyp1.dist <- exp(sbp[,1]+sbp[,2]*1+log(pop.med))
+eyp5.dist <- exp(sbp[,1]+sbp[,2]*5+log(pop.med))
+delta.dist <- eyp5.dist-eyp1.dist
+quantile(delta.dist,c(0.025,0.975))
+
+# negative binomial model
+
+eynb1 <- exp(nba+nbb*1+log(pop.med))
+attributes(eynb1) <- NULL
+eynb1
+
+eynb5 <- exp(nba+nbb*5+log(pop.med))
+attributes(eynb5) <- NULL
+eynb5
+
+point.estimate <- eynb5-eynb1
+attributes(point.estimate) <- NULL
+point.estimate
+
+sbnb <- mvrnorm(n=1e6,mu=coef(Mnbi),Sigma=vnb)
+eynb1.dist <- exp(sbnb[,1]+sbnb[,2]*1+log(pop.med))
+eynb5.dist <- exp(sbnb[,1]+sbnb[,2]*5+log(pop.med))
+delta.dist <- eynb5.dist-eynb1.dist
+quantile(delta.dist,c(0.025,0.975))
+```
