@@ -4085,6 +4085,7 @@ logLik(Mpi)
 
 ts1 <- 2*abs(logLik(Mpi)-logLik(Mp0))
 cv1 <- qchisq(p=0.95,df=1)
+attributes(ts1) <- NULL
 ts1
 cv1
 
