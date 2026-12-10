@@ -4011,3 +4011,13 @@ mean(diff.hat)
 1/7
 table(trap)
 ```
+
+
+### Lesson 11 - Thursday 12/3/26
+
+* Reminder: final exam will be from 4-7pm on Thursday 12/17.
+* Last week, we began our discussion of unbounded event count models -- specifically, the Poisson regression model.
+* We also noted that Poisson probability distributions are not particularly realistic for crime data.
+* The problem is that the variance of the outcome (conditional on covariates) is typically greater than the mean -- this phenomenon is called *overdispersion*.
+* Here is a [paper](https://www.jstor.org/stable/pdf/41954202.pdf) that discusses the key issues with event count models.
+* 
