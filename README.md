@@ -4135,8 +4135,6 @@ pop.med
 ##### Code Block #5
 
 ```R
-library(MASS)
-
 pa <- coef(Mpi)[1]
 pb <- coef(Mpi)[2]
 vp1 <- vcov(Mpi)
