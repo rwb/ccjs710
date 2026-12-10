@@ -4020,4 +4020,4 @@ table(trap)
 * We also noted that Poisson probability distributions are not particularly realistic for crime data.
 * The problem is that the variance of the outcome (conditional on covariates) is typically greater than the mean -- this phenomenon is called *overdispersion*.
 * Here is a [paper](https://www.jstor.org/stable/pdf/41954202.pdf) that discusses the key issues with event count models.
-* 
+* This [paper by Michael Maltz](https://link.springer.com/content/pdf/10.1007/BF02354470.pdf) does a good job of unifying survival and event county modeling approaches.
