@@ -4051,8 +4051,6 @@ dfr <- df.residual(Mp0)
 dfr
 cv2 <- qchisq(p=0.95,df=dfr)
 cv2
-odr <- pcsq/dfr
-odr
 
 library(MASS)
 Mnb0 <- glm.nb(y~1+offset(lp))
