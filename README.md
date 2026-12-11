@@ -4255,4 +4255,9 @@ i. estimate the bounds on delta taking the uncertainty of the missing informatio
 j. estimate the Bonferroni-corrected 95% joint confidence interval on the bounds.
 ```
 
-3. 
+3. Using df80.rdata, which I sent out over the November break, estimate an exponential survival time-to-recidivism model conditioning on sex (male/female) at birth.
+
+```R
+a. Use the statistical model to estimate the cumulative fraction of people who failed for each sex group through 47 months.
+b. Compare the results in 3a with the actual failure rates (through 47 months) based on the raw data.
+```
