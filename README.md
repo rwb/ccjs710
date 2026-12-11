@@ -3733,7 +3733,6 @@ for(i in 1:70){
 
 data.frame(pdfp,cdfp,hazp)
 
-
 t <- 1:70
 nf <- c(11,51,72,84,101,104,106,123,127,116,118,
   100,96,105,90,98,96,63,95,89,53,63,58,70,64,65,
@@ -3808,7 +3807,6 @@ for(i in 1:70){
   }
 
 data.frame(pdfp,cdfp,hazp)
-
 ```
 
 ##### Code Block #4 - urban/rural comparison using the NCS data from Stasny (1991)
@@ -4255,9 +4253,35 @@ i. estimate the bounds on delta taking the uncertainty of the missing informatio
 j. estimate the Bonferroni-corrected 95% joint confidence interval on the bounds.
 ```
 
-3. Using df80.rdata, which I sent out over the November break, estimate an exponential survival time-to-recidivism model conditioning on sex (male/female) at birth.
+3. For this problem, we will use the df80.rdata which I sent out over the November break.
 
 ```R
-a. Use the statistical model to estimate the cumulative fraction of people who failed for each sex group through 47 months.
-b. Compare the results in 3a with the actual failure rates (through 47 months) based on the raw data.
+a. use the survreg() function to estimate an exponential survival time-to-recidivism model conditioning on sex (male/female) at birth.
+b. Use the exponential statistical model to estimate the cumulative fraction of people who failed for each sex group through 47 months.
+c. Construct a 47-month life table based on the raw data.
+d. Compare the results in 3a with the actual failure rates (through 47 months) based on the raw data.
+e. Identify the month that the hazard and the probability density peaks for each sex group in the raw data.
+```
+
+4. Using the undocumented immigration/homicide data I sent out yesterday, conduct the following exercises:
+
+```R
+a. estimate an intercept-only Poisson regression model for h22/p22.
+b. calculate a chi-square test for overdispersion based on the model you estimated in 4a.
+c. estimate an intercept-only negative binomial model for h22/p22.
+d. calculate a likelihood-ratio test to determine which of the 2 models is more consistent with the data.
+e. use the BIC to decide whether you should use the Poisson or negative binomial model.
+f. estimate a new Poisson regression model including i21/p21 as a covariate.
+g. estimate a new negative binomial regression model including i21/p21 as a covariate.
+h. calculate a likelihood ratio test comparing the models in 4f and 4g. What do you conclude?
+i. calculate a Poisson regression model with i21/p21 as a covariate and correct the covariance matrix for overdispersion.
+j. why can we not do a likelihood ratio test to compare the model in 4i to either of the models in 4f and 4g?
+k. calculate the expected number of homicides under the Poisson regression model estimated in either 4f or 4i (they should be the same) assuming the 2022 median state population and (i21/p21)*100 = 3.0.
+l. calculate a 95% confidence interval around the estimate in 4k using both the uncorrected and corrected Poisson models (the confidence intervals will not be the same).
+m. calculate the expected number of homicides using the negative binomial model estimated in 4g assuming the median state population and that (i21/p21)*100 = 3.0.
+n. calculate the 95% confidence interval around the estimate in 4m.
+o. comment on how your confidence intervals in 4l and 4n compare to each other.
+p. assuming the median state population, calculate a point estimate of the difference between the expected number of homicides when: (1)  (i21/p21)*100 = 2.0; and (2) (i21/p21)*100 = 5.0 based on 4g.
+q. calculate a 95% confidence interval for the point estimate in 4p.
+r. is the evidence strong enough to reject Ho that the population differenced estimated in 4p is equal to zero?
 ```
