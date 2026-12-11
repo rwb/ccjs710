@@ -4246,7 +4246,7 @@ c. Write up a summary of your analysis and describe your results
 d. Calculate a conventional missing-at-random point estimate of the recidivism rate
 e. Calculate a 95% confidence interval around the missing-at-random estimate
 
-Now: We look at similar data in a neighboring state (state b( where we studied 230 people (130 "yes's", 80 "no's", and 20 "don't know's".
+Now: We look at similar data in a neighboring state (state b) where we studied 230 people (130 "yes's", 80 "no's", and 20 "don't know's").
 
 f. calculate the point estimate and 95% confidence interval for the missing-at-random estimate of the recidivism rate in the neighboring state.
 g. calculate the bounds on the recidivism rate in the neighboring state.
