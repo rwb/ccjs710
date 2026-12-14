@@ -4285,3 +4285,139 @@ p. assuming the median state population, calculate a point estimate of the diffe
 q. calculate a 95% confidence interval for the point estimate in 4p.
 r. is the evidence strong enough to reject Ho that the population differenced estimated in 4p is equal to zero?
 ```
+
+### Solutions to Practice Problems for Final Exam
+
+#### Problem 1
+
+* part a: estimate a logistic regression model with main effects for treatment-as-delivered and aggravating circumstances:
+
+```Rout
+> id <- 1:313
+> 
+> ta <- c(rep(1,63),rep(1,1),rep(1,28),rep(2,18),rep(2,45),
++         rep(2,4),rep(2,39),rep(2,2),rep(3,22),rep(3,2),
++         rep(3,40),rep(3,4),rep(3,3),rep(3,42))
+>  
+> td <- c(rep(1,63),rep(3,1),rep(1,28),rep(1,18),rep(2,45),
++         rep(3,4),rep(2,39),rep(3,2),rep(1,22),rep(2,2),
++         rep(3,40),rep(1,4),rep(2,3),rep(3,42))
+>  
+> aggcirc <- c(rep(1,63),rep(1,1),rep(0,28),rep(1,18),rep(1,45),
++              rep(1,4),rep(0,39),rep(0,2),rep(1,22),rep(1,2),
++              rep(1,40),rep(0,4),rep(0,3),rep(0,42))
+>  
+> y <- c(rep(1,7),rep(0,56),rep(0,1),rep(1,3),rep(0,25),rep(1,3),
++        rep(0,15),rep(1,7),rep(0,38),rep(1,2),rep(0,2),rep(1,8),
++        rep(0,31),rep(1,1),rep(0,1),rep(1,4),rep(0,18),rep(1,1),
++        rep(0,1),rep(1,9),rep(0,31),rep(1,1),rep(0,3),rep(0,3),
++        rep(1,11),rep(0,31))
+>  
+> df <- data.frame(id,ta,td,aggcirc,y)
+> head(df)
+  id ta td aggcirc y
+1  1  1  1       1 1
+2  2  1  1       1 1
+3  3  1  1       1 1
+4  4  1  1       1 1
+5  5  1  1       1 1
+6  6  1  1       1 1
+> tail(df)
+     id ta td aggcirc y
+308 308  3  3       0 0
+309 309  3  3       0 0
+310 310  3  3       0 0
+311 311  3  3       0 0
+312 312  3  3       0 0
+313 313  3  3       0 0
+> table(df$y,df$td,df$aggcirc,exclude=NULL)
+, ,  = 0
+
+   
+     1  2  3
+  0 28 34 32
+  1  4  8 12
+
+, ,  = 1
+
+   
+     1  2  3
+  0 89 39 34
+  1 14  8 11
+```
+
+* part a: estimate a logistic regression model with main effects for treatment-as-delivered and aggravating circumstances
+
+```Rout
+> M <- glm(y~1+as.factor(td)+aggcirc,data=df,family=binomial(link="logit"))
+> summary(M)
+
+Call:
+glm(formula = y ~ 1 + as.factor(td) + aggcirc, family = binomial(link = "logit"), 
+    data = df)
+
+Coefficients:
+               Estimate Std. Error z value Pr(>|z|)    
+(Intercept)    -1.81265    0.34399  -5.269 1.37e-07 ***
+as.factor(td)2  0.33552    0.38171   0.879   0.3794    
+as.factor(td)3  0.79759    0.35923   2.220   0.0264 *  
+aggcirc        -0.07807    0.30943  -0.252   0.8008    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 297.08  on 312  degrees of freedom
+Residual deviance: 291.52  on 309  degrees of freedom
+AIC: 299.52
+
+Number of Fisher Scoring iterations: 4
+
+>
+```
+
+* part b: based on the statistical model, calculate and interpret the point estimate for p(y=1|td=1,aggcirc=0)
+
+```Rout
+> a <- coef(M)[1]
+> btd2 <- coef(M)[2]
+> btd3 <- coef(M)[3]
+> bagg <- coef(M)[4]
+> logit <- a+btd2*0+btd3*0+bagg*0
+> py1 <- exp(logit)/(1+exp(logit))
+> attributes(py1) <- NULL
+> py1
+[1] 0.1403187
+```
+
+Interpretation: based on the statistical model, we estimate that the fraction of people within the td=1 and aggcirc=0 group who failed is 0.140.
+
+* part c: using the contingency table, calculate and interpret the point estimate for p(y=1|td=1,aggcirc=0)
+
+```Rout
+> 4/(28+4)
+[1] 0.125
+>
+```
+
+Interpretation: based on the contingency table, we estimate that the fraction of people within the td=1 and aggcirc=0 group who failed is 0.125.
+
+* part d: using the statistical model, calculate and interpret the point estimate for the ratio of p(y=1|td=2,aggcirc=0)/p(y=1|td=1,aggcirc=0)
+
+```Rout
+> a <- coef(M)[1]
+> btd2 <- coef(M)[2]
+> btd3 <- coef(M)[3]
+> bagg <- coef(M)[4]
+> logit.num <- a+btd2*1+btd3*0+bagg*0
+> logit.denom <- a+btd2*0+btd3*0+bagg*0
+> p.num <- exp(logit.num)/(1+exp(logit.num))
+> p.denom <- exp(logit.denom)/(1+exp(logit.denom))
+> attributes(p.num) <- NULL
+> attributes(p.denom) <- NULL
+> p.num/p.denom
+[1] 1.324565
+>
+```
+
+Interpretation: Based on the statistical model and only considering the people who did not have aggravating circumstances, the people who received the advice/mediate treatment were 1.325 times more likely to fail than the people who received the arrest treatment.
