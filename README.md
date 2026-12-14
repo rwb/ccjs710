@@ -5069,7 +5069,5 @@ Solution: For the females, the 47-month cdf is estimated to be 0.232; for the ma
 
 * Part c: Construct a 47-month life table based on the raw data.
 
-<p align="center">
-<img src="/gfiles/lifetable.png" width="500px"
-alt="figure life table based on 1980 NC data">
-</p>
+* please see this [link](/gfiles/lifetable.pdf)
+
