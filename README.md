@@ -5502,4 +5502,19 @@ Number of Fisher Scoring iterations: 4
 
 Solution: the model estimated in 4i is not based on maximum likelihood estimation; so there is no likelihood-based comparison (i.e., a likelihood ratio test or a BIC) to be done.
 
-* Part k: 
+* Part k: calculate the expected number of homicides under the Poisson regression model estimated in either 4f or 4i (they should be the same) assuming the 2022 median state population and (i21/p21)*100 = 3.0.
+
+```Rout
+> median(p22)
+[1] 4551276
+> 
+> pa <- coef(Mpi)[1]
+> pb <- coef(Mpi)[2]
+> eyp <- exp(pa+pb*3+log(4551276))
+> attributes(eyp) <- NULL
+> eyp
+[1] 333.1347
+>
+```
+
+* Part l: calculate a 95% confidence interval around the estimate in 4k using both the uncorrected and corrected Poisson models (the confidence intervals will not be the same).
