@@ -5469,4 +5469,32 @@ Number of Fisher Scoring iterations: 1
 
 Conclusion: the test statistic is 3542 with a critical value of 3.841; the evidence is strong enough to reject the hypothesis of equi-dispersion (comparing the Poisson and negative binomial models) at the 95% confidence level.
 
-* Part i: 
+* Part i: calculate a Poisson regression model with i21/p21 as a covariate and correct the covariance matrix for overdispersion.
+
+```Rout
+> Mpic <- glm(y~1+i+offset(lp),family=quasipoisson(link="log"))
+> summary(Mpic)
+
+Call:
+glm(formula = y ~ 1 + i + offset(lp), family = quasipoisson(link = "log"))
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -9.28217    0.12847 -72.253   <2e-16 ***
+i           -0.08007    0.03878  -2.065   0.0444 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for quasipoisson family taken to be 78.04767)
+
+    Null deviance: 4145.4  on 49  degrees of freedom
+Residual deviance: 3811.6  on 48  degrees of freedom
+AIC: NA
+
+Number of Fisher Scoring iterations: 4
+
+> logLik(Mpic)
+'log Lik.' NA (df=3)
+>
+```
+
