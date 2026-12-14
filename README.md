@@ -5255,3 +5255,7 @@ r      0    1
   1  145 3283
 >
 ```
+
+* Part e: Identify the month that the hazard and the probability density peaks for each sex group in the raw data.
+
+Solution: based on the raw data lifetables, for males the hazard and the probability density peak at month 6; for females, they both peak at month 7.
