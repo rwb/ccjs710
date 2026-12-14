@@ -4573,7 +4573,7 @@ Suppose we study the administrative records of a group of a random sample of 187
 
 *Note*: you don't have to use both approaches to calculate the bounds. Either one is valid.
 
-part b: After you obtain your estimate, you should estimate a 95% Bonferroni-corrected confidence interval around the bounds of your partial identification interval.
+* Part b: After you obtain your estimate, you should estimate a 95% Bonferroni-corrected confidence interval around the bounds of your partial identification interval.
 
 ```Rout
 > library(boot)
@@ -4640,3 +4640,10 @@ Calculations and Intervals on Original Scale
 [1] 0.8726097
 >
 ```
+
+*Note*: you can use *either* the bootstrap or the clopper-pearson (or the Jeffries prior, if you prefer) to calculate the confidence interval; just remember that the Clopper-Pearson interval tends to be more conservative.
+
+* Part c: Write up a summary of your analysis and describe your results
+
+Summary: the recidivism rate within the State A sample must lie somewhere in the [0.652,0.813] interval. The Bonferroni-corrected 95% confidence interval for these bounds are [0.569,0.729] for the lower bound and [0.740,0.873] for the upper bound. The probability that the population lower bound lies within the lower bound confidence interval *and* the population upper bound lies within the upper bound confidence interval is at least 0.95.
+
