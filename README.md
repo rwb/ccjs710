@@ -5544,3 +5544,43 @@ Solution: the model estimated in 4i is not based on maximum likelihood estimatio
 ```
 
 * Part m: calculate the expected number of homicides using the negative binomial model estimated in 4g assuming the median state population and that (i21/p21)*100 = 3.0.
+
+```Rout
+> nba <- coef(Mnbi)[1]
+> nbb <- coef(Mnbi)[2]
+> vnb <- vcov(Mnbi)
+> 
+> eynb <- exp(nba+nbb*3+log(4551276))
+> attributes(eynb) <- NULL
+> eynb
+[1] 309.0161
+> 
+```
+
+* Part n: calculate the 95% confidence interval around the estimate in 4m.
+
+```Rout
+> library(MASS)
+> sbnb <- mvrnorm(n=1e6,mu=coef(Mnbi),Sigma=vnb)
+> eynb.dist <- exp(sbnb[,1]+sbnb[,2]*3+log(4551276))
+> quantile(eynb.dist,c(0.025,0.975))
+    2.5%    97.5% 
+261.7415 364.8755 
+>
+```
+
+* Part o: comment on how your confidence intervals in 4l and 4n compare to each other.
+
+Solution: the confidence interval for the negative binomial model is wider than it is for either the corrected or uncorrected Poisson models.
+
+* Part p: assuming the median state population, calculate a point estimate of the difference between the expected number of homicides when: (1)  (i21/p21)*100 = 2.0; and (2) (i21/p21)*100 = 5.0 based on 4g.
+
+```Rout
+> eynb2 <- exp(nba+nbb*2+log(4551276))
+> eynb5 <- exp(nba+nbb*5+log(4551276))
+> delta <- eynb5-eynb2
+> attributes(delta) <- NULL
+> delta
+[1] -40.61508
+>
+```
