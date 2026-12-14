@@ -5584,3 +5584,19 @@ Solution: the confidence interval for the negative binomial model is wider than 
 [1] -40.61508
 >
 ```
+
+* Part q: calculate a 95% confidence interval for the point estimate in 4p.
+
+```Rout
+> eynb2.dist <- exp(sbnb[,1]+sbnb[,2]*2+log(4551276))
+> eynb5.dist <- exp(sbnb[,1]+sbnb[,2]*5+log(4551276))
+> delta.dist <- eynb5.dist-eynb2.dist
+> quantile(delta.dist,c(0.025,0.975))
+      2.5%      97.5% 
+-125.49492   65.01423 
+>
+```
+
+* Part r: is the evidence strong enough to reject Ho that the population difference estimated in 4p is equal to zero?
+
+Solution: the evidence is not strong enough to reject Ho; the confidence interval includes zero.
