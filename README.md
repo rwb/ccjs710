@@ -4421,3 +4421,106 @@ Interpretation: based on the contingency table, we estimate that the fraction of
 ```
 
 Interpretation: Based on the statistical model and only considering the people who did not have aggravating circumstances, the people who received the advice/mediate treatment were 1.325 times more likely to fail than the people who received the arrest treatment.
+
+* part e: extending your part d analysis, estimate the 95% confidence interval for the ratio; do you reject Ho that the ratio is 1.0?
+
+```Rout
+> library(MASS)
+> sb <- mvrnorm(n=1e6,mu=coef(M),Sigma=vcov(M))
+> logit.num.dist <- sb[,1]+sb[,2]*1+sb[,3]*0+sb[,4]*0
+> logit.denom.dist <- sb[,1]+sb[,2]*0+sb[,3]*0+sb[,4]*0
+> p.num.dist <- exp(logit.num.dist)/(1+exp(logit.num.dist))
+> p.denom.dist <- exp(logit.denom.dist)/(1+exp(logit.denom.dist))
+> rr.dist <- p.num.dist/p.denom.dist
+> quantile(rr.dist,c(0.025,0.975))
+     2.5%     97.5% 
+0.7109943 2.4882627 
+>
+```
+
+Decision: since the confidence interval for the risk ratio includes 1.0, I *fail to reject* Ho that the population risk ratio is 1.0.
+
+* part f: estimate a logistic regression model where you allow the two independent variables to interact with each other
+
+```Rout
+> Mi <- glm(y~1+as.factor(td)+aggcirc+as.factor(td)*aggcirc,data=df,family=binomial(link="logit"))
+> summary(Mi)
+
+Call:
+glm(formula = y ~ 1 + as.factor(td) + aggcirc + as.factor(td) * 
+    aggcirc, family = binomial(link = "logit"), data = df)
+
+Coefficients:
+                       Estimate Std. Error z value Pr(>|z|)    
+(Intercept)            -1.94591    0.53452  -3.640 0.000272 ***
+as.factor(td)2          0.49899    0.66342   0.752 0.451960    
+as.factor(td)3          0.96508    0.63269   1.525 0.127168    
+aggcirc                 0.09633    0.60694   0.159 0.873893    
+as.factor(td)2:aggcirc -0.23353    0.82063  -0.285 0.775968    
+as.factor(td)3:aggcirc -0.24397    0.77671  -0.314 0.753443    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 297.08  on 312  degrees of freedom
+Residual deviance: 291.40  on 307  degrees of freedom
+AIC: 303.4
+
+Number of Fisher Scoring iterations: 4
+```
+
+* part g: conduct a likelihood ratio test (use a 95% confidence level) of the Ho that the interaction model does not improve on the main-effects model.
+
+```Rout
+> logLik(M)
+'log Lik.' -145.758 (df=4)
+> logLik(Mi)
+'log Lik.' -145.6997 (df=6)
+> lrtest <- 2*abs(logLik(Mi)-logLik(M))
+> attributes(lrtest) <- NULL
+> lrtest
+[1] 0.1166011
+> qchisq(p=0.95,df=2)
+[1] 5.991465
+>
+```
+
+Decision: the critical value of the chi-square distribution with 2 degrees of freedom is 5.99. Since my test statistic is 0.117, I fail to reject Ho that the interaction and main effects models have the same population log-likelihood value. Since the main effects model is a simpler model, we would say that the main effects model is the preferred specification.
+
+* part h: based on the interaction model, calculate the point estimate for the same ratio as above.
+
+```Rout
+> a <- coef(Mi)[1]
+> btd2 <- coef(Mi)[2]
+> btd3 <- coef(Mi)[3]
+> bagg <- coef(Mi)[4]
+> btd2agg <- coef(Mi)[5]
+> btd3agg <- coef(Mi)[6]
+> 
+> logit.num <- a+btd2*1+btd3*0+bagg*0+btd2agg*1*0+btd3agg*0*0
+> logit.denom <- a+btd2*0+btd3*0+bagg*0+btd2agg*0*0+btd3agg*0*0
+> p.num <- exp(logit.num)/(1+exp(logit.num))
+> p.denom <- exp(logit.denom)/(1+exp(logit.denom))
+> attributes(p.num) <- NULL
+> attributes(p.denom) <- NULL
+> p.num/p.denom
+[1] 1.52381
+>
+```
+
+* part i: based on the interaction model, calculate the 95% confidence interval for the ratio you estimated in part h
+
+```Rout
+> library(MASS)
+> sb <- mvrnorm(n=1e6,mu=coef(Mi),Sigma=vcov(Mi))
+> logit.num.dist <- sb[,1]+sb[,2]*1+sb[,3]*0+sb[,4]*0+sb[,5]*1*0+sb[,6]*0*0
+> logit.denom.dist <- sb[,1]+sb[,2]*0+sb[,3]*0+sb[,4]*0+sb[,5]*0*0+sb[,6]*0*0
+> p.num.dist <- exp(logit.num.dist)/(1+exp(logit.num.dist))
+> p.denom.dist <- exp(logit.denom.dist)/(1+exp(logit.denom.dist))
+> rr.dist <- p.num.dist/p.denom.dist
+> quantile(rr.dist,c(0.025,0.975))
+     2.5%     97.5% 
+0.5224382 4.6703161 
+>
+```
