@@ -5129,7 +5129,7 @@ t       0    1
 
 solution: please see this [link](/gfiles/lifetable.pdf) (verify that the number of failures in the lifetable corresponds to sum(r) in the R code.
 
-* Part d: Compare the results in 3b with the actual failure rates (through 47 months) based on the raw data.
+* Part d: Compare the results in 3b with the actual failure rates (through 47 months) based on the raw data (the original problem referred to 3a as the comparison point; it should be 3b, not 3a).
 
 solution: please see this [link](/gfiles/lifetable2.pdf); using the exponential model, the 47-month cdf is estimated to be 0.232 for the females; for the males it is estimated to be 0.379. Based on the raw data, the comparable estimates are 0.230 for the females and 0.368 for the males.
 
@@ -5259,3 +5259,9 @@ r      0    1
 * Part e: Identify the month that the hazard and the probability density peaks for each sex group in the raw data.
 
 Solution: based on the raw data lifetables, for males the hazard and the probability density peak at month 6; for females, they both peak at month 7.
+
+#### Problem 4
+
+Using the undocumented immigration/homicide data I sent out yesterday, conduct the following exercises:
+
+* part a: estimate an intercept-only Poisson regression model for h22/p22.
