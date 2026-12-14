@@ -4259,7 +4259,7 @@ j. estimate the Bonferroni-corrected 95% joint confidence interval on the bounds
 a. use the survreg() function to estimate an exponential survival time-to-recidivism model conditioning on sex (male/female) at birth.
 b. Use the exponential statistical model to estimate the cumulative fraction of people who failed for each sex group through 47 months.
 c. Construct a 47-month life table based on the raw data.
-d. Compare the results in 3a with the actual failure rates (through 47 months) based on the raw data.
+d. Compare the results in ~~3a~~ 3b with the actual failure rates (through 47 months) based on the raw data.
 e. Identify the month that the hazard and the probability density peaks for each sex group in the raw data.
 ```
 
@@ -5069,5 +5069,189 @@ Solution: For the females, the 47-month cdf is estimated to be 0.232; for the ma
 
 * Part c: Construct a 47-month life table based on the raw data.
 
-* please see this [link](/gfiles/lifetable.pdf)
+```Rout
+> table(t,r)
+    r
+t       0    1
+  1     0   12
+  2     0   49
+  3     0   96
+  4     0  124
+  5     0  134
+  6     0  173
+  7     0  166
+  8     0  149
+  9     0  155
+  10    0  135
+  11    0  134
+  12    0  135
+  13    0  124
+  14    0  104
+  15    0   94
+  16    0   97
+  17    0   96
+  18    0   87
+  19    0   83
+  20    0   71
+  21    0   74
+  22    0   65
+  23    0   46
+  24    0   59
+  25    0   56
+  26    0   55
+  27    0   62
+  28    0   55
+  29    0   40
+  30    0   48
+  31    0   53
+  32    0   47
+  33    0   57
+  34    0   44
+  35    0   54
+  36    0   42
+  37    0   51
+  38    0   37
+  39    0   30
+  40    0   33
+  41    0   33
+  42    0   42
+  43    0   25
+  44    0   35
+  45    0   24
+  46    0   23
+  47 6121   20
+> length(t)
+[1] 9549
+> sum(r)
+[1] 3428
 
+```
+
+solution: please see this [link](/gfiles/lifetable.pdf) (verify that the number of failures in the lifetable corresponds to sum(r) in the R code.
+
+* Part d: Compare the results in 3b with the actual failure rates (through 47 months) based on the raw data.
+
+solution: please see this [link](/gfiles/lifetable2.pdf); using the exponential model, the 47-month cdf is estimated to be 0.232 for the females; for the males it is estimated to be 0.379. Based on the raw data, the comparable estimates are 0.230 for the females and 0.368 for the males.
+
+```Rout
+> table(t,r,male)
+, , male = 0
+
+    r
+t       0    1
+  1     0    0
+  2     0    0
+  3     0    3
+  4     0    6
+  5     0    4
+  6     0    8
+  7     0   10
+  8     0    3
+  9     0    9
+  10    0    2
+  11    0    3
+  12    0    4
+  13    0    5
+  14    0    1
+  15    0    5
+  16    0    5
+  17    0    6
+  18    0    3
+  19    0    2
+  20    0    3
+  21    0    1
+  22    0    1
+  23    0    2
+  24    0    0
+  25    0    4
+  26    0    2
+  27    0    5
+  28    0    2
+  29    0    2
+  30    0    3
+  31    0    2
+  32    0    2
+  33    0    2
+  34    0    3
+  35    0    3
+  36    0    3
+  37    0    3
+  38    0    2
+  39    0    4
+  40    0    3
+  41    0    3
+  42    0    5
+  43    0    4
+  44    0    0
+  45    0    0
+  46    0    0
+  47  485    2
+
+, , male = 1
+
+    r
+t       0    1
+  1     0   12
+  2     0   49
+  3     0   93
+  4     0  118
+  5     0  130
+  6     0  165
+  7     0  156
+  8     0  146
+  9     0  146
+  10    0  133
+  11    0  131
+  12    0  131
+  13    0  119
+  14    0  103
+  15    0   89
+  16    0   92
+  17    0   90
+  18    0   84
+  19    0   81
+  20    0   68
+  21    0   73
+  22    0   64
+  23    0   44
+  24    0   59
+  25    0   52
+  26    0   53
+  27    0   57
+  28    0   53
+  29    0   38
+  30    0   45
+  31    0   51
+  32    0   45
+  33    0   55
+  34    0   41
+  35    0   51
+  36    0   39
+  37    0   48
+  38    0   35
+  39    0   26
+  40    0   30
+  41    0   30
+  42    0   37
+  43    0   21
+  44    0   35
+  45    0   24
+  46    0   23
+  47 5636   18
+
+> 
+> 
+> 
+> table(male)
+male
+   0    1 
+ 630 8919 
+> 
+> 
+> table(r,male)
+   male
+r      0    1
+  0  485 5636
+  1  145 3283
+>
+```
