@@ -4524,3 +4524,119 @@ Decision: the critical value of the chi-square distribution with 2 degrees of fr
 0.5224382 4.6703161 
 >
 ```
+
+#### Problem 2
+
+Suppose we study the administrative records of a group of a random sample of 187 people released from the state prison in state A 5 years ago. Our goal in reviewing the administrative records is to determine what fraction of the released people were rearrested for a new crime within a 5-year time frame. Based on our review of the administrative records, we find that 122 people were definitely rearrested; we also find that 35 people were definitely not rearrested. A complication is that the records were incomplete for the remaining 30 people so we are not able to determine whether they were rearrested.
+
+* part a: You are asked to use partial identification tools to develop an interval estimate of the fraction of people who were rearrested
+
+```Rout
+> n.statea <- 187
+> f.statea <- 122
+> m.statea <- 30
+> o.statea <- n.statea-m.statea
+> o.statea
+[1] 157
+> 
+> # let theta = p(fail|observed)
+> 
+> theta.statea <- f.statea/o.statea
+> theta.statea
+[1] 0.7770701
+> 
+> # let pi = p(missing)
+> 
+> pi.statea <- m.statea/n.statea
+> pi.statea
+[1] 0.1604278
+> 
+> # use the law of total probability to calculate bounds
+> 
+> lb <- (1-pi.statea)*theta.statea+pi.statea*0
+> lb
+[1] 0.6524064
+> ub <- (1-pi.statea)*theta.statea+pi.statea*1
+> ub
+[1] 0.8128342
+> 
+> # use frequencies to calculate bounds
+> 
+> lb <- f.statea/n.statea
+> lb
+[1] 0.6524064
+> ub <- (f.statea/n.statea)+(m.statea/n.statea)
+> ub
+[1] 0.8128342
+>
+```
+
+*Note*: you don't have to use both approaches to calculate the bounds. Either one is valid.
+
+part b: After you obtain your estimate, you should estimate a 95% Bonferroni-corrected confidence interval around the bounds of your partial identification interval.
+
+```Rout
+> library(boot)
+> 
+> id <- seq(from=1,to=n.statea,by=1)
+> y <- c(rep(0,s.statea),rep(1,f.statea),rep(NA,m.statea))
+> id.y <- data.frame(id,y)
+> 
+> tboot <- function(data,i){
++   b <- data[i,]
++   tb <- table(b$y,exclude=NULL)
++   theta.r1b <- as.numeric(tb[2]/(tb[1]+tb[2]))
++   pi.r1b <- as.numeric((tb[1]+tb[2])/(tb[1]+tb[2]+tb[3]))
++   pi.r0b <- 1-pi.r1b
++   theta.r0b <- 0
++   thetab.lb <- theta.r1b*pi.r1b+theta.r0b*pi.r0b
++   theta.r0b <- 1
++   thetab.ub <- theta.r1b*pi.r1b+theta.r0b*pi.r0b
++   return(c(thetab.lb,thetab.ub))
++ }
+> 
+> thetadist <- boot(data=id.y,statistic=tboot,R=1e4)
+> boot.ci(thetadist,conf=0.975,type="bca",index=1)
+BOOTSTRAP CONFIDENCE INTERVAL CALCULATIONS
+Based on 10000 bootstrap replicates
+
+CALL : 
+boot.ci(boot.out = thetadist, conf = 0.975, type = "bca", index = 1)
+
+Intervals : 
+Level       BCa          
+97.5%   ( 0.5668,  0.7273 )  
+Calculations and Intervals on Original Scale
+> boot.ci(thetadist,conf=0.975,type="bca",index=2)
+BOOTSTRAP CONFIDENCE INTERVAL CALCULATIONS
+Based on 10000 bootstrap replicates
+
+CALL : 
+boot.ci(boot.out = thetadist, conf = 0.975, type = "bca", index = 2)
+
+Intervals : 
+Level       BCa          
+97.5%   ( 0.7326,  0.8663 )  
+Calculations and Intervals on Original Scale
+> 
+> # clopper-pearson approach
+> 
+> # lower bound B-corrected confidence interval 
+> 
+> theta.lcl <- qbeta(p=0.0125,shape1=f.statea,shape2=1+s.statea+m.statea)
+> theta.lcl
+[1] 0.5692157
+> theta.ucl <- qbeta(p=0.9875,shape1=1+f.statea,shape2=s.statea+m.statea)
+> theta.ucl
+[1] 0.7293829
+> 
+> # upper bound B-corrected confidence interval 
+> 
+> theta.lcl <- qbeta(p=0.0125,shape1=f.statea+m.statea,shape2=1+s.statea)
+> theta.lcl
+[1] 0.7401886
+> theta.ucl <- qbeta(p=0.9875,shape1=1+f.statea+m.statea,shape2=s.statea)
+> theta.ucl
+[1] 0.8726097
+>
+```
