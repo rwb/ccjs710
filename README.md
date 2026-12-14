@@ -5265,3 +5265,35 @@ Solution: based on the raw data lifetables, for males the hazard and the probabi
 Using the undocumented immigration/homicide data I sent out yesterday, conduct the following exercises:
 
 * part a: estimate an intercept-only Poisson regression model for h22/p22.
+
+```Rout
+> d <- read.csv(file="ih.csv",header=T,sep=",")
+> attach(d)
+> 
+> y <- h22
+> lp <- log(p22)
+> 
+> Mp0 <- glm(y~1+offset(lp),family=poisson(link="log"))
+> summary(Mp0)
+
+Call:
+glm(formula = y ~ 1 + offset(lp), family = poisson(link = "log"))
+
+Coefficients:
+             Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -9.527028   0.006424   -1483   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 4145.4  on 49  degrees of freedom
+Residual deviance: 4145.4  on 49  degrees of freedom
+AIC: 4514.1
+
+Number of Fisher Scoring iterations: 4
+
+>
+```
+
+* part b: calculate a chi-square test for overdispersion based on the model you estimated in 4a.
