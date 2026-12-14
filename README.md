@@ -5518,3 +5518,29 @@ Solution: the model estimated in 4i is not based on maximum likelihood estimatio
 ```
 
 * Part l: calculate a 95% confidence interval around the estimate in 4k using both the uncorrected and corrected Poisson models (the confidence intervals will not be the same).
+
+```Rout
+> library(MASS)
+> 
+> vp1 <- vcov(Mpi)
+> vp2 <- vcov(Mpic)
+> 
+> # uncorrected Poisson model
+> 
+> sbp1 <- mvrnorm(n=1e6,mu=coef(Mpi),Sigma=vp1)
+> eyp.dist.u <- exp(sbp1[,1]+sbp1[,2]*3+log(4551276))
+> quantile(eyp.dist.u,c(0.025,0.975))
+    2.5%    97.5% 
+328.9646 337.3585 
+> 
+> # corrected Poisson model
+> 
+> sbp2 <- mvrnorm(n=1e6,mu=coef(Mpic),Sigma=vp2)
+> eyp.dist.c <- exp(sbp2[,1]+sbp2[,2]*3+log(4551276))
+> quantile(eyp.dist.c,c(0.025,0.975))
+    2.5%    97.5% 
+298.1191 372.2762 
+>
+```
+
+* Part m: calculate the expected number of homicides using the negative binomial model estimated in 4g assuming the median state population and that (i21/p21)*100 = 3.0.
