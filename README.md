@@ -4700,3 +4700,37 @@ We look at similar data in a neighboring state (state b) where we studied 230 pe
 >
 ```
 
+* Part g: calculate the bounds on the recidivism rate in the neighboring state.
+
+```Rout
+> # let theta = p(fail|observed)
+> 
+> theta.stateb <- f.stateb/o.stateb
+> theta.stateb
+[1] 0.6190476
+> 
+> # let pi = p(missing)
+>  
+> pi.stateb <- m.stateb/n.stateb
+> pi.stateb
+[1] 0.08695652
+>  
+> # use the law of total probability to calculate bounds
+>  
+> lb <- (1-pi.stateb)*theta.stateb+pi.stateb*0
+> lb
+[1] 0.5652174
+> ub <- (1-pi.stateb)*theta.stateb+pi.stateb*1
+> ub
+[1] 0.6521739
+> 
+> # use frequencies to calculate bounds
+> 
+> lb <- f.stateb/n.stateb
+> lb
+[1] 0.5652174
+> ub <- (f.stateb/n.stateb)+(m.stateb/n.stateb)
+> ub
+[1] 0.6521739
+> 
+```
