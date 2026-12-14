@@ -5498,3 +5498,8 @@ Number of Fisher Scoring iterations: 4
 >
 ```
 
+* Part j: why can we not do a likelihood ratio test to compare the model in 4i to either of the models in 4f and 4g?
+
+Solution: the model estimated in 4i is not based on maximum likelihood estimation; so there is no likelihood-based comparison (i.e., a likelihood ratio test or a BIC) to be done.
+
+* Part k: 
