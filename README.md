@@ -4532,23 +4532,19 @@ Suppose we study the administrative records of a group of a random sample of 187
 * part a: You are asked to use partial identification tools to develop an interval estimate of the fraction of people who were rearrested
 
 ```Rout
-> n.statea <- 187
-> f.statea <- 122
-> s.statea <- 35
-> m.statea <- 30
-> o.statea <- f.statea+s.statea
-> o.statea
-[1] 157
-> 
+a0 <- 35
+a1 <- 122
+a9 <- 30
+
 > # let theta = p(fail|observed)
 > 
-> theta.statea <- f.statea/o.statea
+> theta.statea <- a1/(a0+a1)
 > theta.statea
 [1] 0.7770701
 > 
 > # let pi = p(missing)
 > 
-> pi.statea <- m.statea/n.statea
+> pi.statea <- a9/(a0+a1+a9)
 > pi.statea
 [1] 0.1604278
 > 
@@ -4563,10 +4559,10 @@ Suppose we study the administrative records of a group of a random sample of 187
 > 
 > # use frequencies to calculate bounds
 > 
-> lb <- f.statea/n.statea
+> lb <- a1/(a0+a1+a9)
 > lb
 [1] 0.6524064
-> ub <- (f.statea/n.statea)+(m.statea/n.statea)
+> ub <- (a0+a9)+(a0+a1+a9)
 > ub
 [1] 0.8128342
 >
@@ -4580,7 +4576,7 @@ Suppose we study the administrative records of a group of a random sample of 187
 > library(boot)
 > 
 > id <- seq(from=1,to=n.statea,by=1)
-> y <- c(rep(0,s.statea),rep(1,f.statea),rep(NA,m.statea))
+> y <- c(rep(0,a0),rep(1,a1),rep(NA,a9))
 > id.y <- data.frame(id,y)
 > 
 > tboot <- function(data,i){
@@ -4624,19 +4620,19 @@ Calculations and Intervals on Original Scale
 > 
 > # lower bound B-corrected confidence interval 
 > 
-> theta.lcl <- qbeta(p=0.0125,shape1=f.statea,shape2=1+s.statea+m.statea)
+> theta.lcl <- qbeta(p=0.0125,shape1=a1,shape2=1+a0+a9)
 > theta.lcl
 [1] 0.5692157
-> theta.ucl <- qbeta(p=0.9875,shape1=1+f.statea,shape2=s.statea+m.statea)
+> theta.ucl <- qbeta(p=0.9875,shape1=1+a1,shape2=a0+a9)
 > theta.ucl
 [1] 0.7293829
 > 
 > # upper bound B-corrected confidence interval 
 > 
-> theta.lcl <- qbeta(p=0.0125,shape1=f.statea+m.statea,shape2=1+s.statea)
+> theta.lcl <- qbeta(p=0.0125,shape1=a1+a9,shape2=1+a0)
 > theta.lcl
 [1] 0.7401886
-> theta.ucl <- qbeta(p=0.9875,shape1=1+f.statea+m.statea,shape2=s.statea)
+> theta.ucl <- qbeta(p=0.9875,shape1=1+a1+a9,shape2=a0)
 > theta.ucl
 [1] 0.8726097
 >
@@ -4651,8 +4647,7 @@ Summary: the recidivism rate within the State A sample must lie somewhere in the
 * Part d: Calculate a conventional missing-at-random point estimate of the recidivism rate.
 
 ```Rout
-> mar.statea <- f.statea/o.statea
-> mar.statea
+> a1/(a0+a1)
 [1] 0.7770701
 >
 ```
@@ -4662,10 +4657,10 @@ Summary: the recidivism rate within the State A sample must lie somewhere in the
 ```Rout
 > # calculate a 95% confidence interval using Clopper-Pearson method
 > 
-> mar.lcl <- qbeta(p=0.025,shape1=f.statea,shape2=1+s.statea)
+> mar.lcl <- qbeta(p=0.025,shape1=a1,shape2=1+a0)
 > mar.lcl
 [1] 0.7038422
-> mar.ucl <- qbeta(p=0.975,shape1=1+f.statea,shape2=s.statea)
+> mar.ucl <- qbeta(p=0.975,shape1=1+a1,shape2=a0)
 > mar.ucl
 [1] 0.8395406
 >
@@ -4678,23 +4673,20 @@ We look at similar data in a neighboring state (state b) where we studied 230 pe
 * Part f: calculate the point estimate and 95% confidence interval for the missing-at-random estimate of the recidivism rate in the neighboring state.
 
 ```Rout
-> n.stateb <- 230
-> f.stateb <- 130
-> s.stateb <- 80
-> m.stateb <- 20
-> o.stateb <- f.stateb+s.stateb
-> o.stateb
-[1] 210
-> mar.stateb <- f.stateb/o.stateb
+> b1 <- 130
+> b0 <- 80
+> b9 <- 20
+
+> mar.stateb <- b1/(b0+b1)
 > mar.stateb
 [1] 0.6190476
 > 
 > # use Clopper-Pearson method
 > 
-> mar.lcl <- qbeta(p=0.025,shape1=f.stateb,shape2=1+s.stateb)
+> mar.lcl <- qbeta(p=0.025,shape1=b1,shape2=1+b0)
 > mar.lcl
 [1] 0.5496778
-> mar.ucl <- qbeta(p=0.975,shape1=1+f.stateb,shape2=s.stateb)
+> mar.ucl <- qbeta(p=0.975,shape1=1+b1,shape2=b0)
 > mar.ucl
 [1] 0.6850052
 >
@@ -4705,13 +4697,13 @@ We look at similar data in a neighboring state (state b) where we studied 230 pe
 ```Rout
 > # let theta = p(fail|observed)
 > 
-> theta.stateb <- f.stateb/o.stateb
+> theta.stateb <- b1/(b0+b1)
 > theta.stateb
 [1] 0.6190476
 > 
 > # let pi = p(missing)
 >  
-> pi.stateb <- m.stateb/n.stateb
+> pi.stateb <- b9/(b0+b1+b9)
 > pi.stateb
 [1] 0.08695652
 >  
@@ -4726,10 +4718,10 @@ We look at similar data in a neighboring state (state b) where we studied 230 pe
 > 
 > # use frequencies to calculate bounds
 > 
-> lb <- f.stateb/n.stateb
+> lb <- b1/(b0+b1+b9)
 > lb
 [1] 0.5652174
-> ub <- (f.stateb/n.stateb)+(m.stateb/n.stateb)
+> ub <- (b1+b9)/(b0+b1+b9)
 > ub
 [1] 0.6521739
 > 
