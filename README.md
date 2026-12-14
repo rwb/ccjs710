@@ -4678,10 +4678,25 @@ We look at similar data in a neighboring state (state b) where we studied 230 pe
 * Part f: calculate the point estimate and 95% confidence interval for the missing-at-random estimate of the recidivism rate in the neighboring state.
 
 ```Rout
-n.stateb <- 230
-f.stateb <- 130
-s.stateb <- 80
-m.stateb <- 20
-o.stateb <- f.stateb+s.stateb
+> n.stateb <- 230
+> f.stateb <- 130
+> s.stateb <- 80
+> m.stateb <- 20
+> o.stateb <- f.stateb+s.stateb
+> o.stateb
+[1] 210
+> mar.stateb <- f.stateb/o.stateb
+> mar.stateb
+[1] 0.6190476
+> 
+> # use Clopper-Pearson method
+> 
+> mar.lcl <- qbeta(p=0.025,shape1=f.stateb,shape2=1+s.stateb)
+> mar.lcl
+[1] 0.5496778
+> mar.ucl <- qbeta(p=0.975,shape1=1+f.stateb,shape2=s.stateb)
+> mar.ucl
+[1] 0.6850052
+>
+```
 
-mar.stateb <- f.stateb
