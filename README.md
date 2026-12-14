@@ -4534,8 +4534,9 @@ Suppose we study the administrative records of a group of a random sample of 187
 ```Rout
 > n.statea <- 187
 > f.statea <- 122
+> s.statea <- 35
 > m.statea <- 30
-> o.statea <- n.statea-m.statea
+> o.statea <- f.statea+s.statea
 > o.statea
 [1] 157
 > 
@@ -4650,8 +4651,8 @@ Summary: the recidivism rate within the State A sample must lie somewhere in the
 * Part d: Calculate a conventional missing-at-random point estimate of the recidivism rate.
 
 ```Rout
-> theta.statea <- f.statea/o.statea
-> theta.statea
+> mar.statea <- f.statea/o.statea
+> mar.statea
 [1] 0.7770701
 >
 ```
@@ -4669,3 +4670,18 @@ Summary: the recidivism rate within the State A sample must lie somewhere in the
 [1] 0.8395406
 >
 ```
+
+*Note*: you could use the bootstrap or Jeffries prior procedures to calculate this confidence interval instead of the Clopper-Pearson method that I used; again, the Clopper-Pearson method tends to be quite conservative.
+
+We look at similar data in a neighboring state (state b) where we studied 230 people (130 "yes's", 80 "no's", and 20 "don't know's").
+
+* Part f: calculate the point estimate and 95% confidence interval for the missing-at-random estimate of the recidivism rate in the neighboring state.
+
+```Rout
+n.stateb <- 230
+f.stateb <- 130
+s.stateb <- 80
+m.stateb <- 20
+o.stateb <- f.stateb+s.stateb
+
+mar.stateb <- f.stateb
