@@ -5448,3 +5448,25 @@ Number of Fisher Scoring iterations: 1
  2 x log-likelihood:  -636.605 
 >
 ```
+
+* Part h: calculate a likelihood ratio test comparing the models in 4f and 4g. What do you conclude?
+
+```Rout
+> logLik(Mpi)
+'log Lik.' -2089.124 (df=2)
+> logLik(Mnbi)
+'log Lik.' -318.3024 (df=3)
+> 
+> ts <- 2*abs(logLik(Mnbi)-logLik(Mpi))
+> cv <- qchisq(p=0.95,df=1)
+> attributes(ts) <- NULL
+> ts
+[1] 3541.644
+> cv
+[1] 3.841459
+>
+```
+
+Conclusion: the test statistic is 3542 with a critical value of 3.841; the evidence is strong enough to reject the hypothesis of equi-dispersion (comparing the Poisson and negative binomial models) at the 95% confidence level.
+
+* Part i: 
