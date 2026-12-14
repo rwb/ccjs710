@@ -4647,3 +4647,25 @@ Calculations and Intervals on Original Scale
 
 Summary: the recidivism rate within the State A sample must lie somewhere in the [0.652,0.813] interval. The Bonferroni-corrected 95% confidence interval for these bounds are [0.569,0.729] for the lower bound and [0.740,0.873] for the upper bound. The probability that the population lower bound lies within the lower bound confidence interval *and* the population upper bound lies within the upper bound confidence interval is at least 0.95.
 
+* Part d: Calculate a conventional missing-at-random point estimate of the recidivism rate.
+
+```Rout
+> theta.statea <- f.statea/o.statea
+> theta.statea
+[1] 0.7770701
+>
+```
+
+* Part e: Calculate a 95% confidence interval around the missing-at-random estimate
+
+```Rout
+> # calculate a 95% confidence interval using Clopper-Pearson method
+> 
+> mar.lcl <- qbeta(p=0.025,shape1=f.statea,shape2=1+s.statea)
+> mar.lcl
+[1] 0.7038422
+> mar.ucl <- qbeta(p=0.975,shape1=1+f.statea,shape2=s.statea)
+> mar.ucl
+[1] 0.8395406
+>
+```
