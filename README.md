@@ -4532,9 +4532,9 @@ Suppose we study the administrative records of a group of a random sample of 187
 * part a: You are asked to use partial identification tools to develop an interval estimate of the fraction of people who were rearrested
 
 ```Rout
-a0 <- 35
-a1 <- 122
-a9 <- 30
+> a0 <- 35
+> a1 <- 122
+> a9 <- 30
 
 > # let theta = p(fail|observed)
 > 
@@ -4562,7 +4562,7 @@ a9 <- 30
 > lb <- a1/(a0+a1+a9)
 > lb
 [1] 0.6524064
-> ub <- (a0+a9)+(a0+a1+a9)
+> ub <- (a1+a9)/(a0+a1+a9)
 > ub
 [1] 0.8128342
 >
@@ -4575,7 +4575,7 @@ a9 <- 30
 ```Rout
 > library(boot)
 > 
-> id <- seq(from=1,to=n.statea,by=1)
+> id <- seq(from=1,to=(a0+a1+a9),by=1)
 > y <- c(rep(0,a0),rep(1,a1),rep(NA,a9))
 > id.y <- data.frame(id,y)
 > 
@@ -4591,7 +4591,7 @@ a9 <- 30
 +   thetab.ub <- theta.r1b*pi.r1b+theta.r0b*pi.r0b
 +   return(c(thetab.lb,thetab.ub))
 + }
-> 
+>  
 > thetadist <- boot(data=id.y,statistic=tboot,R=1e4)
 > boot.ci(thetadist,conf=0.975,type="bca",index=1)
 BOOTSTRAP CONFIDENCE INTERVAL CALCULATIONS
@@ -4602,7 +4602,7 @@ boot.ci(boot.out = thetadist, conf = 0.975, type = "bca", index = 1)
 
 Intervals : 
 Level       BCa          
-97.5%   ( 0.5668,  0.7273 )  
+97.5%   ( 0.5668,  0.7219 )  
 Calculations and Intervals on Original Scale
 > boot.ci(thetadist,conf=0.975,type="bca",index=2)
 BOOTSTRAP CONFIDENCE INTERVAL CALCULATIONS
@@ -4613,7 +4613,7 @@ boot.ci(boot.out = thetadist, conf = 0.975, type = "bca", index = 2)
 
 Intervals : 
 Level       BCa          
-97.5%   ( 0.7326,  0.8663 )  
+97.5%   ( 0.7380,  0.8663 )  
 Calculations and Intervals on Original Scale
 > 
 > # clopper-pearson approach
@@ -4626,16 +4626,16 @@ Calculations and Intervals on Original Scale
 > theta.ucl <- qbeta(p=0.9875,shape1=1+a1,shape2=a0+a9)
 > theta.ucl
 [1] 0.7293829
-> 
+>  
 > # upper bound B-corrected confidence interval 
-> 
+>  
 > theta.lcl <- qbeta(p=0.0125,shape1=a1+a9,shape2=1+a0)
 > theta.lcl
 [1] 0.7401886
 > theta.ucl <- qbeta(p=0.9875,shape1=1+a1+a9,shape2=a0)
 > theta.ucl
 [1] 0.8726097
->
+> 
 ```
 
 *Note*: you can use *either* the bootstrap or the clopper-pearson (or the Jeffries prior, if you prefer) to calculate the confidence interval; just remember that the Clopper-Pearson interval tends to be more conservative.
