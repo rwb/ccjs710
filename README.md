@@ -5264,7 +5264,7 @@ Solution: based on the raw data lifetables, for males the hazard and the probabi
 
 Using the undocumented immigration/homicide data I sent out yesterday, conduct the following exercises:
 
-* part a: estimate an intercept-only Poisson regression model for h22/p22.
+* Part a: estimate an intercept-only Poisson regression model for h22/p22.
 
 ```Rout
 > d <- read.csv(file="ih.csv",header=T,sep=",")
@@ -5296,7 +5296,7 @@ Number of Fisher Scoring iterations: 4
 >
 ```
 
-* part b: calculate a chi-square test for overdispersion based on the model you estimated in 4a.
+* Part b: calculate a chi-square test for overdispersion based on the model you estimated in 4a.
 
 ```Rout
 > ts <- sum(residuals(Mp0,type="pearson")^2)
@@ -5314,7 +5314,7 @@ Number of Fisher Scoring iterations: 4
 
 Interpretation: the test statistic is 4326 with a critical value of 66; the evidence leads us to strongly reject the hypothesis of equidispersion (mean = variance).
 
-* part c: estimate an intercept-only negative binomial model for h22/p22.
+* Part c: estimate an intercept-only negative binomial model for h22/p22.
 
 ```Rout
 > library(MASS)
@@ -5369,7 +5369,7 @@ Number of Fisher Scoring iterations: 1
 
 Interpretation: the test statistic is 3875 with a critical value of 3.841; the evidence is strong enough to reject the hypothesis of equidispersion (mean = variance).
 
-Part e: use the BIC to decide whether you should use the Poisson or negative binomial model.
+* Part e: use the BIC to decide whether you should use the Poisson or negative binomial model.
 
 ```Rout
 > bicMp0 <- logLik(Mp0)-1/2*log(50)
@@ -5382,3 +5382,69 @@ Part e: use the BIC to decide whether you should use the Poisson or negative bin
 ```
 
 Interpretation: we choose the model that maximizes BIC; since the BIC for the negative binomial model is a larger number than the BIC for the Poisson model, we choose the negativ binomial model.
+
+* Part f: estimate a new Poisson regression model including i21/p21 as a covariate.
+
+```Rout
+> d <- read.csv(file="ih.csv",header=T,sep=",")
+> attach(d)
+> y <- h22
+> lp <- log(p22)
+> i <- (d$i21/d$p21)*100
+> Mpi <- glm(y~1+i+offset(lp),family=poisson(link="log"))
+> summary(Mpi)
+
+Call:
+glm(formula = y ~ 1 + i + offset(lp), family = poisson(link = "log"))
+
+Coefficients:
+             Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -9.282167   0.014542 -638.32   <2e-16 ***
+i           -0.080068   0.004389  -18.24   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 4145.4  on 49  degrees of freedom
+Residual deviance: 3811.6  on 48  degrees of freedom
+AIC: 4182.2
+
+Number of Fisher Scoring iterations: 4
+
+>
+```
+
+* Part g: estimate a new negative binomial regression model including i21/p21 as a covariate.
+
+```Rout
+> library(MASS)
+> Mnbi <- glm.nb(y~1+i+offset(lp))
+> summary(Mnbi)
+
+Call:
+glm.nb(formula = y ~ 1 + i + offset(lp), init.theta = 3.399367693, 
+    link = log)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -9.46322    0.15184 -62.324   <2e-16 ***
+i           -0.04477    0.05511  -0.812    0.417    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(3.3994) family taken to be 1)
+
+    Null deviance: 53.191  on 49  degrees of freedom
+Residual deviance: 52.546  on 48  degrees of freedom
+AIC: 642.6
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  3.399 
+          Std. Err.:  0.669 
+
+ 2 x log-likelihood:  -636.605 
+>
+```
