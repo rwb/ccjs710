@@ -4734,3 +4734,104 @@ We look at similar data in a neighboring state (state b) where we studied 230 pe
 [1] 0.6521739
 > 
 ```
+
+* Part h: let delta be the difference between the 2 recidivism rates in the respective states; estimate the missing-at-random delta and its 95% confidence interval.
+
+```Rout
+> a0 <- 35
+> a1 <- 122
+> a9 <- 30
+> 
+> b0 <- 80
+> b1 <- 130
+> b9 <- 20
+> 
+> a0+a1+a9
+[1] 187
+> b0+b1+b9
+[1] 230
+> 
+> # missing-at-random analysis
+> 
+> pa.mar <- a1/(a0+a1)
+> pa.mar
+[1] 0.7770701
+> 
+> pb.mar <- b1/(b0+b1)
+> pb.mar
+[1] 0.6190476
+> 
+> delta.mar <- pa.mar-pb.mar
+> delta.mar
+[1] 0.1580224
+> 
+> # missing-at-random analysis w/sampling error, using Jeffreys prior procedure
+> 
+> pa.dist <- rbeta(n=1e6,shape1=1/2+a1,shape2=1/2+a0)
+> quantile(pa.dist,c(0.025,0.975))
+     2.5%     97.5% 
+0.7072015 0.8366643 
+> 
+> pb.dist <- rbeta(n=1e6,shape1=1/2+b1,shape2=1/2+b0)
+> quantile(pb.dist,c(0.025,0.975))
+     2.5%     97.5% 
+0.5522303 0.6827622 
+> 
+> delta.dist <- pa.dist-pb.dist
+> quantile(delta.dist,c(0.025,0.975))
+      2.5%      97.5% 
+0.06344823 0.24767801 
+>
+```
+
+* part i: estimate the bounds on delta taking the uncertainty of the missing information into account.
+
+```Rout
+> pa.lb <- a1/(a0+a1+a9)
+> pa.lb
+[1] 0.6524064
+> pa.ub <- (a1+a9)/(a0+a1+a9)
+> pa.ub
+[1] 0.8128342
+> 
+> pb.lb <- b1/(b0+b1+b9)
+> pb.lb
+[1] 0.5652174
+> pb.ub <- (b1+b9)/(b0+b1+b9)
+> pb.ub
+[1] 0.6521739
+> 
+> # bounds on delta
+> 
+> delta.lb <- pa.lb-pb.ub
+> delta.lb
+[1] 0.0002325041
+> delta.ub <- pa.ub-pb.lb
+> delta.ub
+[1] 0.2476168
+> 
+```
+
+*Conclusion*: the in-sample difference between the recidivism rates (subtracting the state b recidivism rate from the state a recidivism rate) could be as small as 0.0002 or as large as 0.248. Note that this question is not asking you to state a conclusion but if it did, this would be a reasonable one to draw.
+
+* part j: estimate the Bonferroni-corrected 95% joint confidence interval on the bounds (this refers to the bounds of delta).
+
+```Rout
+> pa.lb.dist <- rbeta(n=1e6,shape1=1/2+a1,shape2=1/2+a0+a9)
+> pa.ub.dist <- rbeta(n=1e6,shape1=1/2+a1+a9,shape2=1/2+a0)
+> pb.lb.dist <- rbeta(n=1e6,shape1=1/2+b1,shape2=1/2+b0+b9)
+> pb.ub.dist <- rbeta(n=1e6,shape1=1/2+b1+b9,shape2=1/2+b0)
+> 
+> delta.lb.dist <- pa.lb.dist-pb.ub.dist
+> delta.ub.dist <- pa.ub.dist-pb.lb.dist
+> 
+> quantile(delta.lb.dist,c(0.0125,0.9875))
+     1.25%     98.75% 
+-0.1048895  0.1041876 
+> quantile(delta.ub.dist,c(0.0125,0.9875))
+    1.25%    98.75% 
+0.1478682 0.3418558 
+> 
+```
+
+* *Conclusion*: I used the Jeffreys prior procedure to calculate the joint Bonferonni-corrected confidence interval for the bounds on delta. Although the in-sample interval estimate is entirely positive, we see that the confidence interval for the lower bound includes zero. The evidence is not strong enough to reject Ho that delta is equal to zero in the population. Note that this question is not asking you to state a conclusion but if it did, this would be a reasonable one to draw.
