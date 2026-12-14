@@ -5297,3 +5297,88 @@ Number of Fisher Scoring iterations: 4
 ```
 
 * part b: calculate a chi-square test for overdispersion based on the model you estimated in 4a.
+
+```Rout
+> ts <- sum(residuals(Mp0,type="pearson")^2)
+> attributes(ts) <- NULL
+> ts
+[1] 4325.621
+> dfr <- df.residual(Mp0)
+> dfr
+[1] 49
+> cv <- qchisq(p=0.95,df=dfr)
+> cv
+[1] 66.33865
+> 
+```
+
+Interpretation: the test statistic is 4326 with a critical value of 66; the evidence leads us to strongly reject the hypothesis of equidispersion (mean = variance).
+
+* part c: estimate an intercept-only negative binomial model for h22/p22.
+
+```Rout
+> library(MASS)
+> Mnb0 <- glm.nb(y~1+offset(lp))
+> summary(Mnb0)
+
+Call:
+glm.nb(formula = y ~ 1 + offset(lp), init.theta = 3.355039907, 
+    link = log)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -9.56737    0.07793  -122.8   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(3.355) family taken to be 1)
+
+    Null deviance: 52.518  on 49  degrees of freedom
+Residual deviance: 52.518  on 49  degrees of freedom
+AIC: 641.25
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  3.355 
+          Std. Err.:  0.659 
+
+ 2 x log-likelihood:  -637.246 
+>
+```
+
+* Part d: calculate a likelihood-ratio test to determine which of the 2 models is more consistent with the data.
+
+```Rout
+> logLik(Mp0)
+'log Lik.' -2256.029 (df=1)
+> logLik(Mnb0)
+'log Lik.' -318.6229 (df=2)
+> ts <- 2*abs(logLik(Mnb0)-logLik(Mp0))
+> dfp <- 2-1
+> cv <- qchisq(p=0.95,df=dfp)
+> attributes(ts) <- NULL
+> ts
+[1] 3874.812
+> df
+[1] 1
+> cv
+[1] 3.841459
+>
+```
+
+Interpretation: the test statistic is 3875 with a critical value of 3.841; the evidence is strong enough to reject the hypothesis of equidispersion (mean = variance).
+
+Part e: use the BIC to decide whether you should use the Poisson or negative binomial model.
+
+```Rout
+> bicMp0 <- logLik(Mp0)-1/2*log(50)
+> bicMp0
+'log Lik.' -2257.985 (df=1)
+> bicMnb0 <- logLik(Mnb0)-2/2*log(50)
+> bicMnb0
+'log Lik.' -322.5349 (df=2)
+>
+```
+
+Interpretation: we choose the model that maximizes BIC; since the BIC for the negative binomial model is a larger number than the BIC for the Poisson model, we choose the negativ binomial model.
